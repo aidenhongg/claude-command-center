@@ -1,9 +1,9 @@
 /**
- * Sidebar: Views (Global · Personal, with counts) · Types (module filter
- * toggles over the current view) · Authorship (same interaction) · Filters
- * (collisions / has-flag). The three named groups are collapsible disclosures
- * (in-memory, per session); Filters keeps its static header. Project views live
- * in the TopBar dropdown.
+ * Sidebar: Global · Personal view switch (with counts, always visible) · Types
+ * (module filter toggles over the current view) · Authorship (same interaction) ·
+ * Filters (collisions / has-flag). Types and Authorship are collapsible
+ * disclosures (in-memory, per session); Filters keeps its static header. Project
+ * views live in the TopBar dropdown.
  */
 import type { ReactNode } from 'react';
 import type { HarnessItem, ProjectRef } from '../../shared/types.js';
@@ -50,28 +50,28 @@ export function Sidebar({ items, projects, view }: Props) {
 
   return (
     <aside className="sidebar">
-      <Group id="views" title="Views" view={view}>
-        <ul className="navlist">
-          <li>
-            <button
-              className={view.view.kind === 'global' ? 'active' : ''}
-              onClick={() => view.setView({ kind: 'global' })}
-            >
-              <span>Global</span>
-              <span className="count">{items.length}</span>
-            </button>
-          </li>
-          <li>
-            <button
-              className={view.view.kind === 'personal' ? 'active' : ''}
-              onClick={() => view.setView({ kind: 'personal' })}
-            >
-              <span>Personal</span>
-              <span className="count">{personalCount}</span>
-            </button>
-          </li>
-        </ul>
-      </Group>
+      {/* Primary view switch — always visible, no disclosure (these two entries
+          are self-evident and primary; a header would be noise). */}
+      <ul className="navlist">
+        <li>
+          <button
+            className={view.view.kind === 'global' ? 'active' : ''}
+            onClick={() => view.setView({ kind: 'global' })}
+          >
+            <span>Global</span>
+            <span className="count">{items.length}</span>
+          </button>
+        </li>
+        <li>
+          <button
+            className={view.view.kind === 'personal' ? 'active' : ''}
+            onClick={() => view.setView({ kind: 'personal' })}
+          >
+            <span>Personal</span>
+            <span className="count">{personalCount}</span>
+          </button>
+        </li>
+      </ul>
 
       <Group id="types" title="Types" view={view}>
         <ul className="navlist">

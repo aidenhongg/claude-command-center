@@ -359,7 +359,6 @@ describe('scan', () => {
     const { diagnostics, items } = await getScan();
     expect(items.length).toBeGreaterThan(0);
     expect(diagnostics.length).toBeGreaterThan(0);
-    expect(diagnostics.some((d) => d.code === 'ENCODE_MISMATCH')).toBe(false);
   });
 });
 

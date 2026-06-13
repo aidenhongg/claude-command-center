@@ -6,7 +6,7 @@
  * rest of the scan still renders (constraint #2). Diagnostics emitted during the
  * scan are collected for the response (and remain in the global ring buffer).
  */
-import { basename, join } from 'node:path';
+import { basename } from 'node:path';
 import type {
   Diagnostic,
   HarnessItem,
@@ -14,11 +14,9 @@ import type {
   ProjectRef,
   Roots,
 } from '../../shared/types.js';
-import { STATE, encodeProjectStateDir } from '../../shared/paths-spec.js';
 import type { Logger } from '../diagnostics/logger.js';
 import { DiagnosticCode } from '../diagnostics/diagnostic.js';
 import { safeReadText as defaultRead, type SafeReadFn } from './parsers/read.js';
-import { listChildDirs } from './parsers/read.js';
 import type { CountText, ParseContext } from './parsers/types.js';
 import { PARSERS } from './parsers/index.js';
 import { discoverPlugins } from './parsers/plugin-discovery.js';
@@ -36,28 +34,6 @@ export interface ScanInput {
   logger: Logger;
   countTokens: CountText;
   safeReadText?: SafeReadFn;
-}
-
-/**
- * Build-time verification of the state-dir encoding (IMPLEMENT.md §17): any
- * project that has been used has a `~/.claude/projects/<encoded>` dir
- * (transcripts live there), so known projects with state dirs present but ZERO
- * encoding matches means the encoding rule is wrong — warn, degrade, never crash.
- */
-async function verifyStateDirEncoding(roots: Roots, logger: Logger): Promise<void> {
-  const known = stateProjects(roots);
-  if (known.length === 0) return;
-  const stateRoot = join(roots.personal, STATE.projects);
-  const dirs = await listChildDirs(stateRoot);
-  if (dirs.length === 0) return; // no per-project state at all — nothing to verify
-  const names = new Set(dirs.map((d) => basename(d)));
-  if (!known.some((p) => names.has(encodeProjectStateDir(p)))) {
-    logger.warn(
-      DiagnosticCode.ENCODE_MISMATCH,
-      'no known project matches a state dir under ~/.claude/projects — memory/workflow state may be missing',
-      { path: stateRoot },
-    );
-  }
 }
 
 export async function scan(input: ScanInput): Promise<ScanResult> {
@@ -83,8 +59,6 @@ export async function scan(input: ScanInput): Promise<ScanResult> {
       return d;
     },
   };
-
-  await verifyStateDirEncoding(input.roots, logger);
 
   const plugins = await discoverPlugins(input.roots, safeReadText, logger);
   const pluginRoots = plugins.map((p) => ({

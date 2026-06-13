@@ -32,8 +32,6 @@ export type {
   ItemCreate,
   ItemCreateResult,
   ToggleBody,
-  ProjectsDelete,
-  ProjectsDeleteResult,
 } from './schema.js';
 
 /**
@@ -44,7 +42,12 @@ export type {
 export interface Roots {
   /** ~/.claude — the user's personal config dir (may not exist on disk). */
   personal: string;
-  /** Every known project root (existing on disk), sorted, deduped. */
+  /**
+   * Every known project root, recovered from the ~/.claude/projects state dirs
+   * (each dir's real path from a session transcript's `cwd`; ~/.claude.json is
+   * only a fallback exact-path map) plus the cwd/`--project` merge — existing on
+   * disk, sorted, deduped.
+   */
   projects: string[];
   /**
    * The home dir when it is itself a known project (a ~/.claude.json key, the

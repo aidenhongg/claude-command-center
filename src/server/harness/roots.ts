@@ -1,10 +1,13 @@
 /**
  * Resolve the filesystem roots (SPEC §4). Home/cwd/platform are injectable so
- * tests can point at fixtures. Projects come from the `projects` keys in
- * ~/.claude.json (reliable absolute paths) — existing-on-disk only — merged with
- * the cwd when it carries a project marker and an explicit `--project` override,
- * deduped case-insensitively and sorted. One scan covers them all; the UI's
- * views are pure client-side filters.
+ * tests can point at fixtures. Projects are enumerated from the
+ * ~/.claude/projects/ state dirs — the authoritative record of everywhere Claude
+ * Code has run — by recovering each dir's real path from a session transcript's
+ * `cwd` (the lossy dir-name encoding is never decoded; SPEC §4). ~/.claude.json's
+ * `projects` map is kept only as a fallback exact-path rescue for memory-only
+ * state dirs. The cwd (with a project marker) and an explicit `--project` are
+ * merged in; the list is deduped case-insensitively and sorted. One scan covers
+ * them all; the UI's views are pure client-side filters.
  */
 import { homedir } from 'node:os';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -21,6 +24,7 @@ import {
 } from '../../shared/paths-spec.js';
 import type { Logger } from '../diagnostics/logger.js';
 import { DiagnosticCode } from '../diagnostics/diagnostic.js';
+import { recoverProjectPath } from './projectState.js';
 
 export interface ResolveOptions {
   project?: string | undefined;
@@ -42,11 +46,22 @@ export function resolveRoots(opts: ResolveOptions = {}): Roots {
       ? resolve(cwd)
       : null;
 
-  // Case-variant duplicate keys are real in ~/.claude.json. The survivor's casing
-  // drives the displayed path AND the encoded state-dir name, so prefer the
-  // variant whose state dir actually exists — by EXACT entry name via readdir
-  // (existsSync cannot discriminate case on a case-insensitive filesystem).
-  const stateDirNames = listStateDirNames(join(home, PERSONAL_DIR));
+  const personal = join(home, PERSONAL_DIR);
+  const stateRoot = join(personal, STATE.projects);
+  // The on-disk state-dir name set is BOTH what we enumerate projects from and
+  // what canonicalizes case-variant paths: the survivor's casing drives the
+  // displayed path AND the encoded state-dir name, so prefer the variant whose
+  // state dir actually exists — by EXACT entry name via readdir (existsSync
+  // cannot discriminate case on a case-insensitive filesystem).
+  const stateDirNames = listStateDirNames(personal);
+  // ~/.claude.json is no longer the source of truth — only a fallback exact-path
+  // map (encoded state-dir name → real path) for state dirs that hold memory but
+  // no session transcript to recover a `cwd` from.
+  const claudeJsonByEncoded = new Map<string, string>();
+  for (const key of claudeJsonProjectKeys(claudeJson)) {
+    const abs = resolve(key);
+    claudeJsonByEncoded.set(encodeProjectStateDir(abs), abs);
+  }
   const seen = new Map<string, string>(); // normalized → canonical original
   const add = (p: string): void => {
     const abs = resolve(p);
@@ -95,13 +110,27 @@ export function resolveRoots(opts: ResolveOptions = {}): Roots {
   };
 
   const homeKey = resolve(home).toLowerCase();
-  for (const key of claudeJsonProjectKeys(claudeJson)) {
-    const abs = resolve(key);
+  // Enumerate from the state dirs (SPEC §4.1): each is somewhere Claude Code has
+  // run. Recover its real path from a session `cwd`, falling back to the
+  // ~/.claude.json exact-path map for memory-only dirs; an unrecoverable dir is
+  // logged and skipped, never guessed (the encoding is not decodable).
+  for (const dirName of stateDirNames) {
+    const recovered =
+      recoverProjectPath(join(stateRoot, dirName)) ?? claudeJsonByEncoded.get(dirName) ?? null;
+    if (recovered === null) {
+      opts.logger?.info(
+        DiagnosticCode.PROJECT_UNRESOLVED,
+        'project state dir has no recoverable path (no session cwd, not in ~/.claude.json) — skipped',
+        { path: join(stateRoot, dirName) },
+      );
+      continue;
+    }
+    const abs = resolve(recovered);
     if (abs.toLowerCase() === homeKey) {
       considerHome(abs);
       opts.logger?.info(
         DiagnosticCode.HOME_PROJECT_SKIPPED,
-        'home directory listed as a project — config tree skipped (personal scope covers it); its state is shown as a project tab',
+        'home directory is a project — config tree skipped (personal scope covers it); its state is shown as a project tab',
         { path: abs },
       );
       continue;
@@ -126,7 +155,7 @@ export function resolveRoots(opts: ResolveOptions = {}): Roots {
   flagNestedProjects(projects, homeKey, opts.logger);
 
   return {
-    personal: join(home, PERSONAL_DIR),
+    personal,
     claudeJson,
     appHome: join(home, APP_DIR),
     projects,

@@ -18,7 +18,6 @@ import { EditorModal } from './components/EditorModal.js';
 import { DetailsModal } from './components/DetailsModal.js';
 import { EmptyState } from './components/EmptyState.js';
 import { ErrorBanner } from './components/ErrorBanner.js';
-import { deleteProjects, ApiError } from './api.js';
 import type { HarnessItem } from '../shared/types.js';
 
 /** Narrow to file-backed items: those open the editor; file-less ones a details modal. */
@@ -86,26 +85,6 @@ export function App() {
     [harness.scan],
   );
 
-  async function handleDeleteSelectedProjects() {
-    const paths = [...view.selectedProjects];
-    const n = paths.length;
-    const ok = window.confirm(
-      `Remove ${n} project${n > 1 ? 's' : ''} from Claude Code's known-projects list ` +
-        `(~/.claude.json)? Files on disk are not touched. A backup of ~/.claude.json is kept.`,
-    );
-    if (!ok) return;
-    try {
-      await deleteProjects(paths);
-      view.clearProjectSelection();
-      if (view.view.kind === 'project' && paths.includes(view.view.path)) {
-        view.setView({ kind: 'global' });
-      }
-      harness.refresh();
-    } catch (err) {
-      setActionError(err instanceof ApiError ? err.message : String(err));
-    }
-  }
-
   if (harness.loading && !harness.scan) return <div className="empty">Loading…</div>;
 
   const showEmpty = !!harness.scan && harness.scan.items.length === 0;
@@ -119,8 +98,6 @@ export function App() {
         onSelectView={view.setView}
         search={view.search}
         onSearch={view.setSearch}
-        selectedProjectCount={view.selectedProjects.size}
-        onDeleteSelectedProjects={() => void handleDeleteSelectedProjects()}
         budget={budget}
         liveOff={harness.liveOff}
         onRefresh={harness.refresh}
@@ -147,9 +124,7 @@ export function App() {
               projects={projects}
               personalSettingsFiles={harness.scan?.personalSettingsFiles ?? null}
               expanded={view.expanded}
-              selectedProjects={view.selectedProjects}
               onToggleTab={view.toggleTab}
-              onToggleProjectSelected={view.toggleProjectSelected}
               onOpen={(i) => view.setSelection({ kind: 'item', id: i.id })}
               onOpenFile={(f) => view.setSelection({ kind: 'file', ...f })}
               onCreated={(path) => {

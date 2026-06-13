@@ -1,9 +1,8 @@
 /**
  * Top bar: brand · project-view switcher (options from the scan; choosing one
  * sets the project view, clearing back to Global) · search (always scoped to
- * the current view) · delete button for checked project tabs · per-view budget
- * bar (hidden in Global — an all-projects sum is a fiction) ·
- * live-updates-off note · issues indicator.
+ * the current view) · per-view budget bar (hidden in Global — an all-projects
+ * sum is a fiction) · live-updates-off note · issues indicator.
  */
 import type { ContextBudget, ProjectRef } from '../../shared/types.js';
 import type { View } from '../lib/group.js';
@@ -15,8 +14,6 @@ interface Props {
   onSelectView: (view: View) => void;
   search: string;
   onSearch: (s: string) => void;
-  selectedProjectCount: number;
-  onDeleteSelectedProjects: () => void;
   budget: ContextBudget | null;
   liveOff: boolean;
   onRefresh: () => void;
@@ -29,8 +26,6 @@ export function TopBar({
   onSelectView,
   search,
   onSearch,
-  selectedProjectCount,
-  onDeleteSelectedProjects,
   budget,
   liveOff,
   onRefresh,
@@ -62,15 +57,6 @@ export function TopBar({
         onChange={(e) => onSearch(e.target.value)}
       />
       <span className="grow" />
-      {selectedProjectCount > 0 && (
-        <button
-          className="btn danger"
-          title="Remove from ~/.claude.json's known-projects list — files on disk are not touched"
-          onClick={onDeleteSelectedProjects}
-        >
-          Delete {selectedProjectCount} project{selectedProjectCount > 1 ? 's' : ''}
-        </button>
-      )}
       {liveOff && (
         <span className="watch-note">
           live updates off —{' '}

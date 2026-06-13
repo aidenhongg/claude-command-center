@@ -17,9 +17,7 @@ interface Props {
   projects: ProjectRef[];
   personalSettingsFiles: SettingsFilePair | null;
   expanded: Set<string>;
-  selectedProjects: Set<string>;
   onToggleTab: (key: string) => void;
-  onToggleProjectSelected: (path: string) => void;
   onOpen: (item: HarnessItem) => void;
   onOpenFile: (file: { path: string; title: string }) => void;
   onCreated: (path: string) => void;
@@ -33,9 +31,7 @@ export function Tabs({
   projects,
   personalSettingsFiles,
   expanded,
-  selectedProjects,
   onToggleTab,
-  onToggleProjectSelected,
   onOpen,
   onOpenFile,
   onCreated,
@@ -75,20 +71,6 @@ export function Tabs({
                 }
               }}
             >
-              {project && (
-                <input
-                  type="checkbox"
-                  checked={selectedProjects.has(project.path)}
-                  disabled={project.isCurrent}
-                  title={
-                    project.isCurrent
-                      ? 'Current working directory — always scanned while CommandHub runs here.'
-                      : 'Select for deletion (forget from ~/.claude.json)'
-                  }
-                  onClick={(e) => e.stopPropagation()}
-                  onChange={() => onToggleProjectSelected(project.path)}
-                />
-              )}
               <span className="caret">{open ? '▾' : '▸'}</span>
               <span className="tab-label">{tab.label}</span>
               <span className="count">{tab.count}</span>

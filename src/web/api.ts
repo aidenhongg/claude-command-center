@@ -11,7 +11,6 @@ import {
   WriteOkResponseSchema,
   ItemCreateResultSchema,
   OkResultSchema,
-  ProjectsDeleteResultSchema,
   TokensResultSchema,
   DiagnosticsResultSchema,
 } from '../shared/schema.js';
@@ -23,7 +22,6 @@ import type {
   FilePut,
   ItemCreate,
   ItemCreateResult,
-  ProjectsDeleteResult,
   ToggleBody,
 } from '../shared/types.js';
 
@@ -99,14 +97,6 @@ export function createItem(body: ItemCreate): Promise<ItemCreateResult> {
 
 export function toggleItem(body: ToggleBody): Promise<{ ok: true }> {
   return request('/api/toggle', OkResultSchema, { method: 'POST', body: JSON.stringify(body) });
-}
-
-/** Forget projects from ~/.claude.json's known-projects list (disk untouched). */
-export function deleteProjects(paths: string[]): Promise<ProjectsDeleteResult> {
-  return request('/api/projects', ProjectsDeleteResultSchema, {
-    method: 'DELETE',
-    body: JSON.stringify({ paths }),
-  });
 }
 
 export function countTokens(text: string): Promise<{ tokens: number }> {

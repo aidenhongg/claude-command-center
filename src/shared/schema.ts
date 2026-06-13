@@ -238,21 +238,6 @@ export const ToggleBodySchema = z.object({
 });
 export type ToggleBody = z.infer<typeof ToggleBodySchema>;
 
-/**
- * `DELETE /api/projects` — forget projects from Claude Code's known-projects
- * list (the `projects` keys of ~/.claude.json). Files on disk are not touched.
- */
-export const ProjectsDeleteSchema = z.object({
-  paths: z.array(z.string().min(1)).min(1),
-});
-export type ProjectsDelete = z.infer<typeof ProjectsDeleteSchema>;
-
-export const ProjectsDeleteResultSchema = z.object({
-  ok: z.literal(true),
-  removed: z.array(z.string()),
-});
-export type ProjectsDeleteResult = z.infer<typeof ProjectsDeleteResultSchema>;
-
 export const OkResultSchema = z.object({ ok: z.literal(true) });
 
 export const DiagnosticsResultSchema = z.array(DiagnosticSchema);

@@ -8,7 +8,7 @@
  * WATCH_UNAVAILABLE diagnostic + `bus.available = false`; the SSE hello event
  * tells the client to show "live updates off". Never a crash.
  */
-import { join, relative, resolve, sep } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import type { ServerContext } from './context.js';
 import { DiagnosticCode } from './diagnostics/diagnostic.js';
 import { FILES, PERSONAL_DIR, STATE } from '../shared/paths-spec.js';
@@ -116,10 +116,16 @@ export async function startWatcher(
       ignored: ignoredPaths(ctx.roots.personal, stateRoot),
     });
     const claudeJson = resolve(ctx.roots.claudeJson).toLowerCase();
+    const stateRootLc = resolve(stateRoot).toLowerCase();
     let timer: NodeJS.Timeout | null = null;
     let rootsDirty = false;
     watcher.on('all', (_event, path) => {
-      if (resolve(path).toLowerCase() === claudeJson) rootsDirty = true;
+      const abs = resolve(path);
+      if (abs.toLowerCase() === claudeJson) rootsDirty = true;
+      // A new/removed direct child of ~/.claude/projects is a new/removed project
+      // (state-dir enumeration, SPEC §4.1) — re-resolve so it appears/disappears
+      // live, not only when ~/.claude.json happens to be rewritten too.
+      if (dirname(abs).toLowerCase() === stateRootLc) rootsDirty = true;
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
         timer = null;

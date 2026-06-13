@@ -22,7 +22,7 @@ export interface UseViewState {
   expanded: Set<string>;
   toggleTab: (key: string) => void;
   setExpanded: (keys: Set<string>) => void;
-  /** Collapsed sidebar groups (Views/Types/Authorship); empty = all expanded. */
+  /** Collapsed sidebar groups (Types/Authorship); empty = all expanded. */
   collapsedGroups: Set<string>;
   toggleGroup: (id: string) => void;
   filters: Filters;
@@ -34,10 +34,6 @@ export interface UseViewState {
   setSearch: (s: string) => void;
   selection: Selection;
   setSelection: (s: Selection) => void;
-  /** Project tabs ticked for deletion (forget from ~/.claude.json). */
-  selectedProjects: Set<string>;
-  toggleProjectSelected: (path: string) => void;
-  clearProjectSelection: () => void;
 }
 
 export function useViewState(): UseViewState {
@@ -50,7 +46,6 @@ export function useViewState(): UseViewState {
   const [hasFlag, setHasFlag] = useState(false);
   const [search, setSearch] = useState('');
   const [selection, setSelection] = useState<Selection>(null);
-  const [selectedProjects, setSelectedProjects] = useState<Set<string>>(new Set());
 
   const filters = useMemo<Filters>(
     () => ({ modules, authorships, collisionsOnly, hasFlag }),
@@ -74,11 +69,5 @@ export function useViewState(): UseViewState {
     setSearch,
     selection,
     setSelection,
-    selectedProjects,
-    toggleProjectSelected: useCallback(
-      (path) => setSelectedProjects((prev) => toggle(prev, path)),
-      [],
-    ),
-    clearProjectSelection: useCallback(() => setSelectedProjects(new Set()), []),
   };
 }

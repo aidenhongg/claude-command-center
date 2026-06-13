@@ -19,7 +19,6 @@ import { fileRoutes } from './routes/file.js';
 import { revertRoutes } from './routes/revert.js';
 import { revealRoutes } from './routes/reveal.js';
 import { itemsRoutes } from './routes/items.js';
-import { projectsRoutes } from './routes/projects.js';
 import { toggleRoutes } from './routes/toggle.js';
 import { eventsRoutes } from './routes/events.js';
 import { tokensRoutes } from './routes/tokens.js';
@@ -57,7 +56,6 @@ export function createServer(ctx: ServerContext, bus: WatchBus = makeBus()): Hon
   api.route('/', revertRoutes(ctx));
   api.route('/', revealRoutes(ctx));
   api.route('/', itemsRoutes(ctx));
-  api.route('/', projectsRoutes(ctx));
   api.route('/', toggleRoutes(ctx));
   api.route('/', eventsRoutes(bus));
   api.route('/', tokensRoutes(ctx));

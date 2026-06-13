@@ -28,8 +28,11 @@ export const DiagnosticCode = {
   INVALID_JSON: 'INVALID_JSON',
   /** The token estimator fell back to chars/4. */
   TOKENIZER_FALLBACK: 'TOKENIZER_FALLBACK',
-  /** A ~/.claude.json project key no longer exists on disk (skipped). */
+  /** A known project path no longer exists on disk (skipped). */
   STALE_PROJECT: 'STALE_PROJECT',
+  /** A ~/.claude/projects state dir's project path could not be recovered (no
+   *  session cwd, not in ~/.claude.json) — skipped. */
+  PROJECT_UNRESOLVED: 'PROJECT_UNRESOLVED',
   /** Case-variant duplicate project keys were collapsed to one canonical path. */
   CASE_DUPLICATE_PROJECT: 'CASE_DUPLICATE_PROJECT',
   /** An enabled plugin could not be resolved to an installed directory. */
@@ -39,8 +42,6 @@ export const DiagnosticCode = {
   /** A known project sits beneath a .claude-bearing ancestor dir (ERRORS B8): real
    *  sessions load those ancestor components, which the model doesn't represent. */
   NESTED_PROJECT: 'NESTED_PROJECT',
-  /** No known project matches a ~/.claude/projects state dir — encoding may be wrong. */
-  ENCODE_MISMATCH: 'ENCODE_MISMATCH',
   /** `autoMemoryDirectory` is set; v2 only scans the default memory location. */
   CUSTOM_MEMORY_DIR: 'CUSTOM_MEMORY_DIR',
   /** The file watcher could not start; live updates are off. */
@@ -52,8 +53,6 @@ export const DiagnosticCode = {
   BUILTINS_REFRESH_FAILED: 'BUILTINS_REFRESH_FAILED',
   /** A file (or skill directory) was deleted via the API (backup retained). */
   FILE_DELETED: 'FILE_DELETED',
-  /** A project was removed from ~/.claude.json's known-projects list (backup kept). */
-  PROJECT_FORGOTTEN: 'PROJECT_FORGOTTEN',
   /** A toggle was rejected because the disable comes from a non-managed file. */
   TOGGLE_LOCKED: 'TOGGLE_LOCKED',
   /** "Show in file manager" failed to spawn the OS file browser. */
