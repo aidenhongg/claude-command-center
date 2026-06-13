@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "env": { "MY_API_KEY": "sk-ant-personalsecret123456" },
+  "skillOverrides": { "deploy": "off" },
+  "enabledPlugins": {
+    "extra-tools@test-market": true,
+    "ghost@test-market": true,
+    "anything@unknown-market": true,
+    "not-installed@test-market": false
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "echo running a tool" }] }
+    ]
+  }
+}

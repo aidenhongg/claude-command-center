@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "proj-server": {
+      "command": "node",
+      "args": ["server.js"],
+      "env": { "API_KEY": "sk-ant-projectsecret1234567" }
+    }
+  }
+}

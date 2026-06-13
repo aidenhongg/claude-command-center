@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.vite/
+# local planning / spec docs (kept out of the published repo)
+.plans/
+# distribution package build artifacts (Edit 5)
+packages/*/node_modules/
+*.vsix
+*.mcpb
+# seeded by test/setup.ts (encodes machine-dependent absolute paths)
+test/fixtures/home/.claude/projects/
+test/fixtures/home/.claude/plugins/known_marketplaces.json

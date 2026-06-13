@@ -1,0 +1,4 @@
+{
+  "model": "opus",
+  "permissions": { "deny": ["Bash(rm -rf:*)"] }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "commandhub",
+  "displayName": "CommandHub",
+  "description": "Open the CommandHub dashboard from Claude Code with /CCC.",
+  "version": "0.3.0",
+  "author": {
+    "name": "Aiden Hong"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/aidenhongg/claude-command-center",
+  "hooks": "./hooks/hooks.json"
+}

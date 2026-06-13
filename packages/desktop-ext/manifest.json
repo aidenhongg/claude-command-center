@@ -1,0 +1,32 @@
+{
+  "manifest_version": "0.3",
+  "name": "commandhub",
+  "display_name": "CommandHub",
+  "version": "0.3.0",
+  "description": "Open the CommandHub dashboard for your Claude Code harness.",
+  "author": {
+    "name": "Aiden Hong"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/aidenhongg/claude-command-center",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "open_dashboard",
+      "description": "Open the CommandHub dashboard in the browser."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": {
+      "node": ">=20"
+    }
+  }
+}

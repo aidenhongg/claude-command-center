@@ -1,0 +1,5 @@
+# This extension is NOT bundled — extension.js does `await import('commandhub')`
+# at runtime, so its production dependencies MUST ship in the .vsix. Do not ignore
+# node_modules here (vsce already prunes devDependencies on its own).
+.vscode/**
+*.vsix

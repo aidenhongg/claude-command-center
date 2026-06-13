@@ -1,0 +1,13 @@
+{
+  "name": "commandhub",
+  "owner": {
+    "name": "Aiden Hong"
+  },
+  "plugins": [
+    {
+      "name": "commandhub",
+      "source": "./packages/claude-plugin",
+      "description": "Open the CommandHub dashboard from Claude Code with /CCC."
+    }
+  ]
+}

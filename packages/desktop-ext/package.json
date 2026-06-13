@@ -1,0 +1,15 @@
+{
+  "name": "commandhub-desktop-ext",
+  "version": "0.3.0",
+  "description": "Claude Desktop (MCPB) extension that opens the CommandHub dashboard.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "pack:mcpb": "npm install --omit=dev && npx @anthropic-ai/mcpb pack"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "commandhub": "^0.3.0"
+  }
+}

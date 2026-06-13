@@ -1,0 +1,62 @@
+/*
+ * theme.css — THE design layer. Every visual decision lives here as a custom
+ * property. A future redesign edits this file (and at most app.css); components
+ * carry only semantic class names. No Tailwind, no utility sprawl (IMPLEMENT §12).
+ */
+:root {
+  /* color */
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f1f3f5;
+  --border: #e4e6e9;
+  --fg: #16181d;
+  --muted: #687076;
+  --accent: #0b62f6;
+  --accent-fg: #ffffff;
+  --danger: #c92a2a;
+  --warn: #b6790a;
+  --ok: #2b8a3e;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --radius: 6px;
+
+  /* type */
+  --font-ui: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-lg: 18px;
+
+  /* scope tints (badge backgrounds, keyed by data-scope) */
+  --scope-personal: #e8f0ff;
+  --scope-project: #e6f7ec;
+  --scope-local: #fff3e0;
+  --scope-fg: #2c3038;
+
+  /* authorship badges (outline style, keyed by data-authorship; user renders none) */
+  --authorship-organization-fg: #6d28d9;
+  --authorship-plugin-fg: #475569;
+  --authorship-anthropic-fg: #b45309;
+
+  /* view tabs: personal is light blue; projects rotate 8 pastels */
+  --tab-personal: #e8f2ff;
+  --project-pastel-0: #ffe8e8;
+  --project-pastel-1: #fff1da;
+  --project-pastel-2: #f3f9d8;
+  --project-pastel-3: #dcf7e6;
+  --project-pastel-4: #daf1f7;
+  --project-pastel-5: #e4e4fb;
+  --project-pastel-6: #f7ddf3;
+  --project-pastel-7: #efe7dc;
+
+  /* rows disabled in the current project view */
+  --disabled-opacity: 0.45;
+
+  /* layout */
+  --sidebar-w: 230px;
+  --topbar-h: 52px;
+}

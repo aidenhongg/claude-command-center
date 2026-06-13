@@ -1,0 +1,93 @@
+{
+  "name": "commandhub",
+  "version": "0.3.0",
+  "description": "Local-first dashboard to see, understand, and quickly edit your entire Claude Code harness.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Aiden Hong",
+  "homepage": "https://github.com/aidenhongg/claude-command-center#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aidenhongg/claude-command-center.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aidenhongg/claude-command-center/issues"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "anthropic",
+    "dashboard",
+    "skills",
+    "mcp",
+    "hooks",
+    "subagents",
+    "developer-tools",
+    "cli"
+  ],
+  "bin": {
+    "commandhub": "dist/cli.js"
+  },
+  "main": "./dist/server/start.js",
+  "exports": {
+    ".": {
+      "types": "./dist/server/start.d.ts",
+      "default": "./dist/server/start.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n web,server \"vite\" \"tsx watch src/cli.ts --dev --port 7878 --no-open\"",
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && npm run build:web && npm run build:server",
+    "gen:builtins": "tsx scripts/gen-builtins.ts",
+    "build:web": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "chokidar": "^4.0.1",
+    "gpt-tokenizer": "^2.8.1",
+    "gray-matter": "^4.0.3",
+    "hono": "^4.6.13",
+    "open": "^10.1.0",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@codemirror/lang-javascript": "^6.2.2",
+    "@codemirror/lang-json": "^6.0.1",
+    "@codemirror/lang-markdown": "^6.3.1",
+    "@codemirror/lang-yaml": "^6.1.2",
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/view": "^6.35.0",
+    "@eslint/js": "^9.16.0",
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "codemirror": "^6.0.1",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.16.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.4.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vite": "^6.0.3",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "commandhub-vscode",
+  "displayName": "CommandHub",
+  "description": "Open the CommandHub dashboard for your Claude Code harness from VS Code.",
+  "version": "0.3.0",
+  "publisher": "aidenhong",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aidenhongg/claude-command-center.git",
+    "directory": "packages/vscode"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "commandhub.open",
+        "title": "CommandHub: Open Dashboard"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "commandhub": "^0.3.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.0"
+  }
+}
